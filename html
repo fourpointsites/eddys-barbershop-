@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eddy's Barbershop | Burlingame, CA</title>
+<meta name="description" content="Haircuts, straight razor shaves and beard trims at 1200 Howard Ave, Burlingame.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colors ===== */
+:root{color-scheme:light;--bg:#eef2f3;--card:#fff;--ink:#14233b;--red:#b3262d;--board:#14233b;--line:#14233b22}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1828;--card:#16253d;--ink:#e8eef2;--red:#e8686d;--board:#1b2c48;--line:#e8eef22a}
+/* ===== Basics ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.7 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;font-weight:900}
+h1{font-size:clamp(4rem,13vw,9.5rem)}
+h2{font-size:clamp(2.6rem,6vw,4rem);margin-bottom:1rem}
+h3{font-size:1.8rem;margin-bottom:.4rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 1.5rem}
+section{padding-block:6.5rem;border-bottom:1px solid var(--line)}
+.intro{max-width:52ch;margin-bottom:2.5rem}
+.pole{height:18px;background:repeating-linear-gradient(135deg,#b3262d 0 22px,#fff 22px 44px,#1f4e9c 44px 66px,#fff 66px 88px)}
+/* ===== Navigation and buttons ===== */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.75rem;padding-block:1rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:700}
+.btn{display:inline-block;padding:.8rem 1.5rem;margin:0 .6rem .8rem 0;border:2px solid var(--red);font:700 1rem "Source Sans 3",system-ui,sans-serif;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer}
+.btn.main,.btn[aria-pressed="true"]{background:#b3262d;border-color:#b3262d;color:#fff}
+.lead{font-size:1.4rem;max-width:36ch;margin:1.5rem 0 2rem}
+#status{font-weight:700;margin-top:1rem}
+input[type=search],select{font:inherit;padding:.7rem;margin:0 .6rem 1rem 0;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+input[type=search]{width:100%;max-width:420px}
+/* ===== Cards, price board, barbers ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.card{background:var(--card);border:1px solid var(--line);padding:1.75rem}
+.board{background:var(--board);color:#f7f9fa;padding:2.5rem clamp(1.25rem,5vw,3.5rem);border:8px double #f7f9fa}
+.board label{display:flex;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:2px dotted #ffffff44;cursor:pointer}
+.board label[hidden]{display:none}
+.board label b{margin-left:auto}
+.board input{width:1.2rem;height:1.2rem;accent-color:#b3262d}
+#total{font:900 2rem "Big Shoulders Display",Impact,sans-serif;margin-top:1.5rem}
+.days{display:flex;flex-wrap:wrap;gap:.35rem;margin:.75rem 0}
+.days span{padding:.1rem .55rem;border:1px solid var(--line);font-size:.95rem;opacity:.5}
+.days span.on{background:#14233b;color:#fff;opacity:1}
+/* ===== Photos ===== */
+.slot{position:relative;aspect-ratio:4/3;border:3px dashed var(--red);display:grid;place-items:center;text-align:center;padding:1rem;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);z-index:1}
+.logo{width:170px;aspect-ratio:1;margin-bottom:2rem;padding:.5rem}
+.logo img{object-fit:contain}
+.card .slot{aspect-ratio:1;margin-bottom:1.25rem}
+#photos img{cursor:zoom-in}
+dialog{margin:auto;border:0;background:none;max-width:92vw}
+dialog img{max-width:90vw;max-height:80vh;display:block}
+dialog::backdrop{background:#000d}
+/* ===== Hours, questions, map ===== */
+table{width:100%;border-collapse:collapse;margin-bottom:2.5rem}
+td{padding:.8rem .5rem;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.now{background:#b3262d;color:#fff}
+details{background:var(--card);border:1px solid var(--line);padding:1.1rem 1.4rem;margin-bottom:1rem}
+summary{font-weight:700;cursor:pointer}
+iframe{width:100%;height:360px;border:0}
+footer{padding:3rem 0 6rem;text-align:center}
+.call{display:none}
+@media(max-width:600px){.call{display:block;position:fixed;bottom:0;left:0;right:0;z-index:6;background:#b3262d;color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<nav aria-label="Main"><div class="wrap">
+  <a href="#top">Home</a><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#questions">Questions</a><a href="#visit">Visit</a>
+  <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="top">
+    <figure class="slot logo"><img src="logo.png" alt="Shop logo" onerror="this.remove()"><figcaption>Shop logo<br>Add logo.png</figcaption></figure>
+    <h1>Eddy’s Barbershop</h1>
+    <p class="lead">Haircuts, straight razor shaves and beard trims in Burlingame.</p>
+    <a class="btn main book">Book online</a>
+    <a class="btn" href="tel:+16507975295">Call (650) 797-5295</a>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="services">
+    <h2>Services and prices</h2>
+    <p class="intro">Search, then tick services to see the total price and time.</p>
+    <input type="search" id="search" placeholder="Search services" aria-label="Search services">
+    <div class="board">
+      <div id="menu"></div>
+      <p id="total" aria-live="polite"></p>
+      <p>Prices can change. Check when you book.</p>
+    </div>
+  </section>
+
+  <section id="barbers">
+    <h2>Our barbers</h2>
+    <p class="intro">Pick a day to see who is scheduled.</p>
+    <div id="filter"></div>
+    <div class="grid" id="team"></div>
+    <p id="nobody"></p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="intro">Tap a photo to see it larger.</p>
+    <div class="grid" id="photos"></div>
+  </section>
+
+  <section id="hours">
+    <h2>Opening hours</h2>
+    <p class="intro">Today is highlighted.</p>
+    <table id="table"></table>
+    <h3>Plan your visit</h3>
+    <select id="day" aria-label="Day"></select>
+    <select id="time" aria-label="Time"></select>
+    <p id="answer" role="status"></p>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <details><summary>Can I book online?</summary><p>Yes. Use any “Book online” button.</p></details>
+    <details><summary>Do you cut kids’ hair?</summary><p>Yes, for ages 4 to 12.</p></details>
+    <details><summary>Which hair colors do you offer?</summary><p>Black or brown.</p></details>
+  </section>
+
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p class="intro">1200 Howard Ave, Ste 106, Burlingame, CA 94010</p>
+    <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=1200+Howard+Ave+Burlingame+CA+94010">Get directions</a>
+    <a class="btn" href="https://www.instagram.com/eddysbarber/">Instagram</a>
+    <button class="btn" id="share" type="button">Share this page</button>
+    <iframe title="Map to the shop" loading="lazy" src="https://www.google.com/maps?q=1200+Howard+Ave,+Burlingame,+CA+94010&output=embed"></iframe>
+  </section>
+</main>
+
+<dialog id="viewer"><img alt=""><form method="dialog"><button class="btn main">Close</button></form></dialog>
+<div class="pole" aria-hidden="true"></div>
+<footer>Eddy’s Barbershop · <a class="book">Book online</a> · <a href="#top">Back to top</a></footer>
+<a class="call" href="tel:+16507975295">Call the shop</a>
+
+<script>
+/* ===== EDIT SHOP HOURS (24-hour clock, 19.5 = 7:30 pm, null = closed) ===== */
+const hours = { Mon:null, Tue:[9,19.5], Wed:[9,20.5], Thu:[9,20.5], Fri:[9,20.5], Sat:[9,20.5], Sun:[8.5,17] };
+
+/* ===== EDIT BARBERS. Days and hours are examples. ===== */
+const barbers = [
+  { name:"Eddy",     photo:"barber1.jpg", days:["Tue","Wed","Thu","Fri","Sat"], hours:"9 am to 6 pm" },
+  { name:"Barber 2", photo:"barber2.jpg", days:["Wed","Thu","Fri","Sun"],       hours:"11 am to 5 pm" },
+  { name:"Barber 3", photo:"barber3.jpg", days:["Tue","Sat","Sun"],             hours:"10 am to 5 pm" }
+];
+
+/* ===== EDIT SERVICES: name, price, minutes ===== */
+const services = [
+  ["Signature haircut",55,30], ["Senior haircut, 65 and up",45,30], ["Kids haircut, 4 to 12",40,30],
+  ["Straight razor shave",45,30], ["Head shave",55,30], ["Beard trim with razor line-up",45,30],
+  ["Haircut and shave special",90,60], ["Haircut and beard line-up special",85,60],
+  ["Beard color",35,30], ["Hair coloring",85,60], ["Relaxer",70,30]
+];
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".book").forEach(a => a.href = "https://book.squareup.com/appointments/o04b140fmy0zq6/location/AJVNPYERJGAKS/services");
+
+const week = Object.keys(hours);
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/Los_Angeles", weekday:"short", hour:"numeric", minute:"numeric", hourCycle:"h23"
+}).formatToParts(new Date()).map(x => [x.type, x.value]));
+const today = parts.weekday;
+const now = +parts.hour + parts.minute / 60;
+const clock = t => `${Math.floor(t) % 12 || 12}${t % 1 ? ":30" : ""} ${t < 12 ? "am" : "pm"}`;
+const isOpen = (d, t) => hours[d] && t >= hours[d][0] && t < hours[d][1];
+
+$("status").textContent = isOpen(today, now) ? `Open now until ${clock(hours[today][1])}` : "Closed right now";
+$("table").innerHTML = week.map(d => `<tr class="${d === today ? "now" : ""}"><td>${d}</td><td>${hours[d] ? clock(hours[d][0]) + " to " + clock(hours[d][1]) : "Closed"}</td></tr>`).join("");
+
+/* Service list, search and total */
+$("menu").innerHTML = services.map(([name, price, mins]) =>
+  `<label><input type="checkbox" data-price="${price}" data-mins="${mins}">${name} <b>$${price}</b></label>`).join("");
+function addUp() {
+  const picked = [...$("menu").querySelectorAll("input:checked")];
+  const sum = key => picked.reduce((t, box) => t + Number(box.dataset[key]), 0);
+  $("total").textContent = `Total: $${sum("price")}, about ${sum("mins")} minutes`;
+}
+$("menu").onchange = addUp;
+addUp();
+$("search").oninput = e => {
+  const q = e.target.value.toLowerCase();
+  [...$("menu").children].forEach(row => row.hidden = !row.textContent.toLowerCase().includes(q));
+};
+
+const slot = (file, label) =>
+  `<figure class="slot"><img src="${file}" alt="${label}" onerror="this.remove()"><figcaption>${label}<br>Add ${file}</figcaption></figure>`;
+
+/* Barbers with day filter */
+function showTeam(day) {
+  const list = barbers.filter(b => day === "All" || b.days.includes(day));
+  $("team").innerHTML = list.map(b => `<article class="card">${slot(b.photo, b.name)}<h3>${b.name}</h3>
+    <div class="days">${week.map(d => `<span class="${b.days.includes(d) ? "on" : ""}">${d}</span>`).join("")}</div>
+    <p>${b.hours}</p><p><b>${b.days.includes(today) ? "Scheduled today" : "Off today"}</b></p></article>`).join("");
+  $("nobody").textContent = list.length ? "" : "No barbers are scheduled that day.";
+  [...$("filter").children].forEach(btn => btn.setAttribute("aria-pressed", btn.textContent === day));
+}
+["All", ...week].forEach(d => {
+  const btn = document.createElement("button");
+  btn.className = "btn"; btn.type = "button"; btn.textContent = d;
+  btn.onclick = () => showTeam(d);
+  $("filter").append(btn);
+});
+showTeam("All");
+
+/* Gallery */
+$("photos").innerHTML = ["Shop front","Inside the shop","The chair","A recent haircut","A razor shave","The team"]
+  .map((label, i) => slot(`photo${i + 1}.jpg`, label)).join("");
+$("photos").onclick = e => {
+  if (e.target.tagName !== "IMG") return;
+  const big = $("viewer").querySelector("img");
+  big.src = e.target.src; big.alt = e.target.alt;
+  $("viewer").showModal();
+};
+
+/* Visit planner */
+$("day").innerHTML = week.map(d => `<option ${d === today ? "selected" : ""}>${d}</option>`).join("");
+for (let t = 8; t <= 21; t += .5) $("time").add(new Option(clock(t), t));
+const check = () => $("answer").textContent = isOpen($("day").value, +$("time").value) ? "The shop is open then." : "The shop is closed then.";
+$("day").onchange = $("time").onchange = check;
+check();
+
+/* Dark mode and share */
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme").setAttribute("aria-pressed", dark);
+};
+$("share").onclick = async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+    else { await navigator.clipboard.writeText(location.href); $("share").textContent = "Link copied"; }
+  } catch {}
+};
+</script>
+</body>
+</html>
