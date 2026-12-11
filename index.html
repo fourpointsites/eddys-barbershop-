@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eddy's Barbershop | Burlingame, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;900&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#14233b;--navy:#0d1729;--gold:#c8a25c;--red:#a8242c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.7 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
+h1{font-size:clamp(3.2rem,10vw,7rem);color:#fff}
+h2{font-size:clamp(2.4rem,5vw,3.6rem);text-align:center;margin-bottom:3rem}
+h2::after{content:"";display:block;width:90px;height:3px;background:var(--gold);margin:1rem auto 0}
+h3{font-size:1.6rem;margin-bottom:.5rem}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 1.5rem}
+section{padding-block:6.5rem}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);display:flex;justify-content:safe center;gap:2rem;padding:1rem 1.5rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;letter-spacing:.04em}
+nav a:hover{color:var(--gold)}
+header{background:radial-gradient(circle at 50% 0,#24385c,#0d1729 70%);color:#e9e4d8;text-align:center;padding:6rem 1.5rem}
+header p{margin:1.5rem auto;font-size:1.35rem;max-width:38ch}
+.btn{display:inline-block;margin:.4rem;padding:.9rem 2rem;border:2px solid var(--gold);text-decoration:none;font-weight:700;transition:.25s}
+.btn:hover,.btn.main{background:var(--gold);color:#0d1729}
+.btn.main:hover{background:#fff}
+.pole{height:16px;background:repeating-linear-gradient(135deg,#a8242c 0 20px,#fff 20px 40px,#1f4e9c 40px 60px,#fff 60px 80px);background-size:113.14px 100%;animation:spin 4s linear infinite}
+@keyframes spin{to{background-position:113.14px 0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem}
+.card{background:var(--card);padding:2rem;border-top:4px solid var(--gold);box-shadow:0 10px 30px #14233b1a;transition:transform .25s;text-align:center}
+.card:hover{transform:translateY(-8px)}
+.menu{background:var(--navy);color:#f6f1e8;padding:2.5rem clamp(1.25rem,5vw,3.5rem);outline:2px solid var(--gold);outline-offset:-14px}
+.menu p,.row{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid #c8a25c55}
+.menu b{color:var(--gold)}
+.row.now{color:var(--red);font-weight:700}
+.slot{position:relative;aspect-ratio:1;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;overflow:hidden;margin-bottom:1rem}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);z-index:1}
+.logo{width:150px;margin:0 auto 2rem;border-radius:50%}
+.logo img{background:#fff;object-fit:contain;padding:.75rem}
+iframe{width:100%;height:380px;border:0;margin-top:2rem}
+footer{background:var(--navy);color:#e9e4d8;text-align:center;padding:3rem 1.5rem}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pole{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#visit">Visit</a></nav>
+<div class="pole"></div>
+<header>
+  <figure class="slot logo"><img src="logo.png" alt="Shop logo" onerror="this.remove()"><figcaption>Add logo.png</figcaption></figure>
+  <h1>Eddy’s Barbershop</h1>
+  <p>Haircuts, straight razor shaves and beard trims in Burlingame.</p>
+  <a class="btn main book">Book online</a>
+  <a class="btn" href="tel:+16507975295">(650) 797-5295</a>
+  <p id="status"></p>
+</header>
+<div class="pole"></div>
+
+<main class="wrap">
+  <section id="services" class="reveal">
+    <h2>Services</h2>
+    <div class="menu" id="menu"></div>
+  </section>
+  <section id="barbers" class="reveal">
+    <h2>Our barbers</h2>
+    <div class="grid" id="team"></div>
+  </section>
+  <section id="gallery" class="reveal">
+    <h2>Gallery</h2>
+    <div class="grid" id="photos"></div>
+  </section>
+  <section id="hours" class="reveal">
+    <h2>Opening hours</h2>
+    <div id="week"></div>
+  </section>
+  <section id="visit" class="reveal">
+    <h2>Visit us</h2>
+    <p style="text-align:center">1200 Howard Ave, Ste 106, Burlingame, CA 94010</p>
+    <iframe title="Map" src="https://www.google.com/maps?q=1200+Howard+Ave,+Burlingame,+CA+94010&output=embed"></iframe>
+  </section>
+</main>
+
+<footer>Eddy’s Barbershop · <a class="book">Book online</a></footer>
+
+<script>
+const hours = { Mon:null, Tue:[9,19.5], Wed:[9,20.5], Thu:[9,20.5], Fri:[9,20.5], Sat:[9,20.5], Sun:[8.5,17] };
+const barbers = [
+  ["Eddy",     "Tue, Wed, Thu, Fri, Sat", "9 am to 6 pm"],
+  ["Barber 2", "Wed, Thu, Fri, Sun",      "11 am to 5 pm"],
+  ["Barber 3", "Tue, Sat, Sun",           "10 am to 5 pm"]
+];
+const services = [["Signature haircut",55],["Senior haircut, 65 and up",45],["Kids haircut, 4 to 12",40],["Straight razor shave",45],["Head shave",55],["Beard trim with razor line-up",45],["Haircut and shave special",90],["Haircut and beard line-up special",85],["Beard color",35],["Hair coloring",85],["Relaxer",70]];
+
+const $ = id => document.getElementById(id);
+const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const today = p.weekday, now = +p.hour + p.minute/60;
+const clock = t => `${Math.floor(t)%12||12}${t%1?":30":""} ${t<12?"am":"pm"}`;
+const slot = (file,label) => `<figure class="slot"><img src="${file}" alt="${label}" onerror="this.remove()"><figcaption>${label}<br>Add ${file}</figcaption></figure>`;
+
+document.querySelectorAll(".book").forEach(a => a.href="https://book.squareup.com/appointments/o04b140fmy0zq6/location/AJVNPYERJGAKS/services");
+const h = hours[today];
+$("status").textContent = h && now>=h[0] && now<h[1] ? `Open now until ${clock(h[1])}` : "Closed right now";
+$("menu").innerHTML = services.map(([n,c]) => `<p>${n}<b>$${c}</b></p>`).join("");
+$("team").innerHTML = barbers.map(([n,d,t],i) => `<article class="card">${slot(`barber${i+1}.jpg`,n)}<h3>${n}</h3><p>${d}</p><p>${t}</p><p><b>${d.includes(today)?"Scheduled today":"Off today"}</b></p></article>`).join("");
+$("photos").innerHTML = ["Shop front","Inside the shop","The chair","A recent haircut","A razor shave","The team"].map((l,i)=>slot(`photo${i+1}.jpg`,l)).join("");
+$("week").innerHTML = Object.entries(hours).map(([d,v]) => `<div class="row ${d===today?"now":""}"><span>${d}</span><span>${v?clock(v[0])+" to "+clock(v[1]):"Closed"}</span></div>`).join("");
+
+const watch = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold:.05});
+document.querySelectorAll(".reveal").forEach(s => watch.observe(s));
+</script>
+</body>
+</html>
